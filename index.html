@@ -5,18 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Identifiability Index: expert review</title>
 <style>
-:root{--ink:#17252b;--soft:#51646b;--line:#cfdadd;--bg:#eef3f4;--card:#fff;--accent:#0b6170;--accent-ink:#fff;--pick:#dcedf0;--warn:#8a3b12;--warnbg:#fbeee6}
-@media (prefers-color-scheme:dark){:root{--ink:#e6eef0;--soft:#a3b5bb;--line:#33474e;--bg:#10191d;--card:#18252a;--accent:#6cc3d1;--accent-ink:#0b1a1e;--pick:#1f3b43;--warn:#f3b48f;--warnbg:#3a261b}}
+:root{--ink:#1B2A3A;--soft:#3B4D61;--line:#C9DAEC;--bg:#F3F7FB;--card:#fff;--accent:#0A5F94;--btn:#0B2F5B;--btn-ink:#fff;--pick:#E3F1FA;--warn:#8F4A00;--warnbg:#FEF1E1;--head:#0B2F5B;--title:#0B2F5B;--orange:#F28C1E;--sky:#1E9AD6}
+@media (prefers-color-scheme:dark){:root{--ink:#E8EFF7;--soft:#AEC0D3;--line:#2C4766;--bg:#081A30;--card:#10294A;--accent:#6CC0EA;--btn:#1E9AD6;--btn-ink:#06182E;--pick:#1B4168;--warn:#F7B565;--warnbg:#3A2A18;--title:#fff}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:720px;margin:0 auto;padding:28px 18px 72px}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:0 18px 72px}main:focus{outline:0}
+.band{background:var(--head);color:#fff;padding:28px 0 22px;margin-bottom:26px;position:relative;isolation:isolate}
+.band::before{content:"";position:absolute;z-index:-1;top:0;bottom:-4px;left:50%;width:100vw;transform:translateX(-50%);background:var(--head);border-bottom:4px solid var(--orange)}.band p{color:#C9DAEC}.band>:last-child{margin-bottom:0}.band.slim{padding:16px 0 18px}
+.card h1,.card h2{color:var(--title)}
 h1{font-size:1.75rem;line-height:1.2;margin:0 0 12px;text-wrap:balance}
 h2{font-size:1.1rem;margin:28px 0 8px}
 p{margin:0 0 12px}ul,ol{margin:0 0 12px;padding-left:22px}li{margin:4px 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px}
 .soft{color:var(--soft)}.small{font-size:.9rem}
-.top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px;color:var(--soft);font-size:.92rem;font-variant-numeric:tabular-nums}
-progress{width:100%;height:6px;accent-color:var(--accent);display:block;margin-bottom:18px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px;color:#fff;font-size:.92rem;font-variant-numeric:tabular-nums}
+progress{appearance:none;-webkit-appearance:none;width:100%;height:8px;border:0;border-radius:4px;overflow:hidden;background:#2F527D;display:block}
+progress::-webkit-progress-bar{background:#2F527D}progress::-webkit-progress-value{background:var(--orange)}progress::-moz-progress-bar{background:var(--orange)}
 fieldset{border:0;padding:0;margin:24px 0 0}legend{font-weight:650;padding:0;margin-bottom:10px}
 .opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:11px 14px;margin-top:8px;cursor:pointer}
 .opt:has(input:checked){background:var(--pick);border-color:var(--accent)}
@@ -26,11 +30,11 @@ fieldset{border:0;padding:0;margin:24px 0 0}legend{font-weight:650;padding:0;mar
 label.f{display:block;font-weight:600;margin:16px 0 6px}
 input[type=text],input[type=number],select,textarea{width:100%;font:inherit;color:inherit;background:var(--card);border:1px solid var(--soft);border-radius:8px;padding:10px 12px}
 textarea{min-height:92px;resize:vertical}
-button{font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);padding:11px 20px;cursor:pointer;margin-top:20px}
-button.alt{background:transparent;color:var(--accent)}
+button{font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--btn);background:var(--btn);color:var(--btn-ink);padding:11px 20px;cursor:pointer;margin-top:20px}
+button:hover{background:var(--accent);border-color:var(--accent)}button.alt,button.alt:hover{background:transparent;color:var(--accent);border-color:var(--accent)}
 button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .err{color:var(--warn);font-weight:600;margin-top:12px}
-.ai{margin-top:24px;border-top:1px solid var(--line);padding-top:18px}
+.ai{margin-top:24px;border-top:3px solid var(--sky);padding-top:18px}
 .diff{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:10px 14px;font-weight:600;margin:12px 0}
 details{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;font-weight:600;color:var(--accent)}
 a{color:var(--accent)}.row{display:flex;flex-wrap:wrap;gap:12px}
@@ -57,7 +61,7 @@ var GUIDE='<p><strong>Judge only what an ordinary observer could recognize.</str
 '<p>Please also assume:</p><ul><li>The feature is untreated and at least moderately severe.</li><li>The person is dressed as is usual in a Western country.</li><li>Include features obvious only with some clothing removed, such as at the beach.</li><li>A striking structural difference, such as a facial cleft, counts even if its exact medical name could not be given.</li><li>Speech and voice phenotypes count if they would be heard while the person talks nearby.</li></ul>';
 function start(m){
  var q=(new URLSearchParams(location.search).get('r')||'').toUpperCase();
- show('<h1>Which phenotypic features can be recognized by sight?</h1><p>We are classifying Human Phenotype Ontology terms by whether an ordinary observer could recognize them in another person.</p><p>The question we are asking is whether making public a list of HPO terms in a patient makes them identifiable and violates their privacy.</p><p>An AI has proposed answers. We would like your judgment on 30 terms, so that we can find and correct its mistakes.</p>'+
+ show('<div class="band"><h1>Which phenotypic features can be recognized by sight?</h1><p>We are classifying Human Phenotype Ontology terms by whether an ordinary observer could recognize them in another person.</p><p>The question we are asking is whether making public a list of HPO terms in a patient makes them identifiable and violates their privacy.</p><p>An AI has proposed answers. We would like your judgment on 30 terms, so that we can find and correct its mistakes.</p></div>'+
  '<div class="card"><h2 style="margin-top:0">What you will do</h2><ol><li>Read a term and judge whether an ordinary observer (a member of the general public with limited medical knowledge) could recognize it.</li><li>See the AI’s answer. If you disagree, explain why in a sentence or two.</li><li>At the end, download one file and email it to the person who invited you.</li></ol><p>It should take 15 to 20 minutes. Your progress is saved in this browser, so you can stop and return on the same device.</p>'+
  '<p class="small soft">We record your answers, your comments, the time spent on each term and the background details below. Your file carries your reviewer code, not your name. Nothing is returned to us until you email the file.</p><p class="small soft">This study is covered by [IRB protocol XXX]</p>'+
  '<label class="f" for="code">Reviewer code</label><input type="text" id="code" autocomplete="off" placeholder="For example, R01" value="'+esc(q)+'">'+
@@ -73,12 +77,12 @@ function start(m){
   st=load(c)||{code:c,answers:{},started:new Date().toISOString()};st.years=y;st.country=k;save();
   if(Object.keys(st.answers).length)next();else guide()}
 }
-function guide(){show('<h1>How to judge each term</h1><div class="card">'+GUIDE+'<button id="go">Start the 30 terms</button></div>');$('go').onclick=next}
+function guide(){show('<div class="band"><h1>How to judge each term</h1></div><div class="card">'+GUIDE+'<button id="go">Start the 30 terms</button></div>');$('go').onclick=next}
 function next(){var L=D.reviewers[st.code],i=0;while(i<L.length&&st.answers[L[i]]&&st.answers[L[i]].done)i++;if(i>=L.length)return finish();item(L[i],i,L.length)}
 function radios(n,o,v,lock){return o.map(function(x){return'<label class="opt"><input type="radio" name="'+n+'" value="'+x[0]+'"'+(String(v)===String(x[0])?' checked':'')+(lock?' disabled':'')+'><span><b>'+x[1]+'</b>'+(x[2]?'<span class="soft small">'+x[2]+'</span>':'')+'</span></label>'}).join('')}
 function item(id,i,n){
  var t=D.terms[id],a=st.answers[id]||{},lock=!!a.first||a.first===0;shown=Date.now();
- var h='<div class="top"><span>Term '+(i+1)+' of '+n+'</span><span>'+esc(st.code)+'</span></div><progress max="'+n+'" value="'+i+'" aria-label="Progress"></progress><div class="card"><h1>'+esc(t.n)+'</h1><p>'+esc(t.d)+'</p>'+(t.s.length?'<p class="small soft">Also called: '+esc(t.s.join('; '))+'</p>':'')+
+ var h='<div class="band slim"><div class="top"><span>Term '+(i+1)+' of '+n+'</span><span>'+esc(st.code)+'</span></div><progress max="'+n+'" value="'+i+'" aria-label="Progress"></progress></div><div class="card"><h1>'+esc(t.n)+'</h1><p>'+esc(t.d)+'</p>'+(t.s.length?'<p class="small soft">Also called: '+esc(t.s.join('; '))+'</p>':'')+
  '<p class="small"><a href="https://hpo.jax.org/browse/term/'+id+'" target="_blank" rel="noopener">'+id+' in the HPO browser</a></p>'+
  '<fieldset><legend>Could an ordinary observer recognize this term in another person?</legend><p class="small soft">Someone with limited medical knowledge, not a dysmorphologist.</p>'+radios('q1',[[1,'Yes, at a glance','Within about 10 seconds of casual observation, in everyday clothes'],[2,'Yes, with more time or less clothing','Up to 15 minutes nearby (for example, a medical waiting room), or at the beach'],[3,'No','The finding needs examination, tests, history or expertise, or it comes and goes'],[0,'I cannot judge this term','']],a.first,lock)+'</fieldset>'+
  '<div id="rest"></div><details><summary>Show the guidance again</summary><div style="margin-top:10px">'+GUIDE+'</div></details></div>';
@@ -108,7 +112,7 @@ function csv(){
  return'\ufeff'+R.join('\r\n')}
 function finish(){
  var fn='identifiability-stage1-'+st.code+'.csv';
- show('<h1>Thank you. All 30 terms are done.</h1><div class="card"><p>One step remains: your answers are only on this device until you send them.</p><ol><li>Download your answers.</li><li>Email the file <strong>'+fn+'</strong> to the person who invited you.</li></ol><div class="row"><button id="dl">Download my answers</button><button class="alt" id="cp">Copy them instead</button></div><p id="msg" class="small" role="status" style="margin-top:14px"></p></div>');
+ show('<div class="band"><h1>Thank you. All 30 terms are done.</h1></div><div class="card"><p>One step remains: your answers are only on this device until you send them.</p><ol><li>Download your answers.</li><li>Email the file <strong>'+fn+'</strong> to the person who invited you.</li></ol><div class="row"><button id="dl">Download my answers</button><button class="alt" id="cp">Copy them instead</button></div><p id="msg" class="small" role="status" style="margin-top:14px"></p></div>');
  $('dl').onclick=function(){var u=URL.createObjectURL(new Blob([csv()],{type:'text/csv;charset=utf-8'})),l=document.createElement('a');l.href=u;l.download=fn;document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);$('msg').textContent='Downloaded. Please now email the file.'};
  $('cp').onclick=function(){var t=csv();function ok(){$('msg').textContent='Copied. Please paste it into an email.'}
   function fb(){var x=document.createElement('textarea');x.value=t;$('msg').textContent='Select all of this text and copy it into an email:';$('msg').after(x);x.select()}
